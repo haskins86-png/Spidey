@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1d2b5e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Súper Fil">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<title>Súper Fil · L'equip d'herois</title>
+<style>
+:root{--ol:#14183a;--or:#ffc83d;--verd:#21c27a;--lila:#9b5cff;--tar:#ff8a2a;--cel:#55c8ff;--paper:#fffaf0;
+--font:"Baloo 2","Arial Rounded MT Bold","Avenir Next Rounded","Nunito","Trebuchet MS",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#1d2b5e;font-family:var(--font);font-weight:800;color:var(--ol);touch-action:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.scr{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));pointer-events:none}
+.scr.on{display:flex;animation:in .3s ease-out}.scr>*{pointer-events:auto}
+@keyframes in{from{opacity:0;transform:scale(.97)}}
+.btn{border:4px solid var(--ol);border-radius:18px;background:var(--or);box-shadow:0 7px 0 var(--ol);padding:.15em 1.2em .25em;font-size:clamp(20px,3.4vmin,34px);transition:transform .08s,box-shadow .08s}
+.btn:active,.ico:active,.lvb:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ol)}
+.btn.v{background:var(--verd);color:#fff}.btn.l{background:var(--lila);color:#fff}.btn.c{background:var(--cel)}
+.ico{width:clamp(52px,7.4vmin,68px);height:clamp(52px,7.4vmin,68px);border-radius:50%;border:4px solid var(--ol);background:var(--paper);box-shadow:0 5px 0 var(--ol);font-size:clamp(22px,3.4vmin,30px);display:grid;place-items:center;padding:0;line-height:1}
+.ico.off{opacity:.45}
+h1{margin:1.5vh 0 0;font-size:clamp(56px,12vmin,132px);line-height:.85;text-align:center;color:var(--or);-webkit-text-stroke:8px var(--ol);paint-order:stroke fill;text-shadow:0 8px 0 var(--ol),0 0 40px rgba(255,200,61,.6);transform:rotate(-3deg);font-style:italic}
+h1 span{display:block;color:#fff;font-size:.38em;font-style:normal;-webkit-text-stroke:6px var(--ol)}
+.sub{margin:2.2vh 0 0;color:#fff;font-size:clamp(16px,2.6vmin,26px);text-shadow:0 2px 0 var(--ol)}
+.tog{position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));display:flex;gap:10px}
+#title .go{position:absolute;bottom:calc(4% + env(safe-area-inset-bottom))}
+#title .go .btn{font-size:clamp(28px,5.4vmin,50px);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.dim{justify-content:center;background:rgba(10,14,40,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.panel{background:var(--paper);border:5px solid var(--ol);border-radius:30px;box-shadow:0 10px 0 var(--ol),0 30px 60px rgba(0,0,0,.4);padding:2.2vmin 3.6vmin;text-align:center;width:min(94vw,640px);max-height:94vh;overflow:auto;touch-action:pan-y}
+.panel h2{margin:0 0 .6vh;font-size:clamp(28px,5.6vmin,54px);line-height:1;font-style:italic}
+.hint{font-size:clamp(14px,2.3vmin,21px);color:#5b6290;margin:.4vh 0}
+.prow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:1.6vh}
+.prow .btn{font-size:clamp(18px,3vmin,28px)}
+.w{border:4px solid var(--ol);border-radius:22px;padding:1vmin 1.4vmin 1.4vmin;margin:1.2vmin 0;box-shadow:0 6px 0 var(--ol)}
+.w h3{margin:0 0 .6vmin;font-size:clamp(17px,2.8vmin,26px);color:#fff;-webkit-text-stroke:4px var(--ol);paint-order:stroke fill;text-align:left;font-style:italic}
+.lvs{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4vmin}
+.lvb{aspect-ratio:1;border:4px solid var(--ol);border-radius:22px;background:var(--paper);box-shadow:0 5px 0 var(--ol);font-size:clamp(20px,3.6vmin,34px);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.9;padding:0;position:relative}
+.lvb small{font-size:.4em;color:#e09a00}
+.lvb .u{position:absolute;top:-12px;right:-8px;font-size:.66em}
+.lvb.next{background:var(--or);animation:pulse 1.2s infinite}
+.lvb[disabled]{background:#c9cde6;color:#7d84ad;box-shadow:0 5px 0 #7d84ad;cursor:default}
+.stars{font-size:clamp(46px,9vmin,84px);color:var(--or);-webkit-text-stroke:3px var(--ol);paint-order:stroke fill;letter-spacing:.06em;line-height:1.1}
+.stars span{display:inline-block;animation:sp .5s cubic-bezier(.3,1.8,.5,1) both}.stars span.no{color:#dcd6c6}
+@keyframes sp{from{transform:scale(0) rotate(-60deg)}}
+#e-pic{display:none;margin:1vh auto 0;width:min(46vw,240px)}
+#e-pic.on{display:block;animation:pop 1s .5s cubic-bezier(.3,1.5,.5,1) both}
+#e-pic canvas{position:static;width:100%;height:auto;aspect-ratio:1}
+@keyframes pop{from{transform:scale(0) rotate(-20deg)}}
+#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(120px,20vmin,180px),1fr));gap:1.4vmin;margin-top:1vh}
+#gal div{border:4px solid var(--ol);border-radius:20px;background:#fff;padding:.6vmin;font-size:clamp(13px,2vmin,18px);line-height:1.1}
+#gal div.lk{background:#e3e6f3;color:#8a90b4}
+#gal canvas{position:static;width:100%;height:auto;aspect-ratio:1}
+/* controls */
+#ctl{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:none;justify-content:space-between;padding:0 calc(18px + env(safe-area-inset-left)) 0 calc(18px + env(safe-area-inset-right));z-index:4;pointer-events:none}
+#ctl.on{display:flex}
+.cb{pointer-events:auto;width:clamp(96px,17vmin,150px);height:clamp(96px,17vmin,150px);border-radius:50%;border:5px solid var(--ol);box-shadow:0 8px 0 var(--ol);display:grid;place-items:center;font-size:clamp(20px,3.4vmin,30px);line-height:1;padding:0;touch-action:none}
+.cb:active,.cb.down{transform:translateY(6px);box-shadow:0 2px 0 var(--ol)}
+#bJ{background:var(--cel)}#bF{background:var(--or)}
+.cb.glow{animation:glow 1s infinite}
+@keyframes glow{50%{box-shadow:0 8px 0 var(--ol),0 0 0 14px rgba(255,200,61,.55)}}
+.cb svg{width:62%;height:62%}
+#pb{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:6;display:none}
+#pb.on{display:grid}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<button id="pb" class="ico" aria-label="Pausa">❚❚</button>
+<div id="ctl">
+ <button class="cb" id="bJ" aria-label="Salta"><svg viewBox="0 0 100 100"><path d="M50 14 L84 54 L62 54 L62 86 L38 86 L38 54 L16 54 Z" fill="#fff" stroke="#14183a" stroke-width="7" stroke-linejoin="round"/></svg></button>
+ <button class="cb" id="bF" aria-label="Fil"><svg viewBox="0 0 100 100"><path d="M16 84 Q30 30 82 18" fill="none" stroke="#14183a" stroke-width="15" stroke-linecap="round"/><path d="M16 84 Q30 30 82 18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M82 6 L86 16 L96 18 L88 24 L90 34 L82 28 L74 34 L76 24 L68 18 L78 16 Z" fill="#fff" stroke="#14183a" stroke-width="4" stroke-linejoin="round"/></svg></button>
+</div>
+
+<div id="title" class="scr on">
+ <div class="tog"><button class="ico" id="t-snd" aria-label="So">🔊</button><button class="ico" id="t-veu" aria-label="Veu">🗣️</button><button class="ico" id="t-gal" aria-label="Dolents atrapats">🏆</button></div>
+ <h1>Súper Fil!<span>L'equip d'herois</span></h1>
+ <p class="sub" id="t-sub">Toca un heroi per triar-lo</p>
+ <div class="go"><button class="btn" id="t-go">Juga!</button></div>
+</div>
+
+<div id="map" class="scr dim">
+ <div class="panel" style="width:min(96vw,820px)"><h2>Tria una missió</h2><div id="grid"></div>
+ <div class="prow"><button class="btn c" id="m-back">Enrere</button></div></div>
+</div>
+
+<div id="gallery" class="scr dim">
+ <div class="panel" style="width:min(96vw,860px)"><h2>Dolents atrapats</h2><p class="hint">Cada vegada que l'equip atrapa un dolent, apareix aquí.</p><div id="gal"></div>
+ <div class="prow"><button class="btn c" id="g-back">Tornar</button></div></div>
+</div>
+
+<div id="end" class="scr dim">
+ <div class="panel"><h2 id="e-t">Missió complerta!</h2><div class="stars" id="e-s"></div><p class="hint" id="e-m"></p><div id="e-pic"><canvas id="e-c" width="400" height="400"></canvas></div><p class="hint" id="e-u"></p>
+ <div class="prow"><button class="btn c" id="e-map">Missions</button><button class="btn l" id="e-re">Repetir</button><button class="btn v" id="e-nx">Següent</button></div></div>
+</div>
+
+<div id="pause" class="scr dim">
+ <div class="panel"><h2>Pausa</h2><div class="prow"><button class="btn c" id="p-map">Missions</button><button class="btn v" id="p-go">Continuar</button></div></div>
+</div>
+
+<script src="veu.js"></script>
+<script src="game.js"></script>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
